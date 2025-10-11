@@ -1,0 +1,23 @@
+pipeline{
+    agent any {
+        stages{
+            stage('PULL') {
+                git branch: 'dev', url: 'https://github.com/yogeshgadwar10/frontend-ginger-app.git'
+            }
+        }
+        stages{
+            stage('NSTALL-PACKAGES') {
+                sh 'npm install'
+            }
+        }
+        stages{
+            stage('BUILD') {
+                sh 'npm run build'
+            }
+        }
+        stages{
+            stage('APPLY') {
+             sh '''aws s3 sync dist/ s3://ginger-infra-bug/'''            }
+        }
+    }
+}
